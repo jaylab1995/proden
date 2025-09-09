@@ -1,0 +1,67 @@
+# Ignore sensitive configuration files
+config.php
+
+# Ignore log files
+logs/
+*.log
+
+# Ignore uploaded files and temporary uploads
+uploads/
+temp/
+
+# Ignore cache files
+cache/
+*.cache
+
+# Ignore IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ignore OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Ignore backup files
+*.bak
+*.backup
+*.old
+*.orig
+
+# Ignore vendor dependencies (if using Composer)
+vendor/
+
+# Ignore node modules (if using npm)
+node_modules/
+
+# Ignore environment files
+.env
+.env.local
+.env.production
+
+# Ignore temporary files
+tmp/
+temp/
+*.tmp
+
+# Ignore database dumps
+*.sql.gz
+*.sql.zip
+database_backup_*
+
+# Ignore compiled files
+*.compiled
+
+# Ignore session files
+sessions/
+
+# Ignore specific sensitive directories
+/debug/test_results/
+/logs/sensitive/

@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSWD FO5 ICTMS API Documentation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --dswd-orange: #ef6c00;
+            --dswd-dark-orange: #e65100;
+        }
+        
+        body {
+            background: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .sidebar {
+            background: white;
+            min-height: 100vh;
+            border-right: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+        }
+        
+        .nav-link {
+            color: #374151;
+            padding: 8px 16px;
+            border-radius: 6px;
+            margin: 2px 0;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-link:hover {
+            background: #f3f4f6;
+            color: var(--dswd-orange);
+        }
+        
+        .nav-link.active {
+            background: var(--dswd-orange);
+            color: white;
+        }
+        
+        .endpoint-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .endpoint-header {
+            background: #f9fafb;
+            padding: 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .method-badge {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .method-get { background: #dbeafe; color: #1d4ed8; }
+        .method-post { background: #dcfce7; color: #166534; }
+        .method-put { background: #fef3c7; color: #92400e; }
+        .method-delete { background: #fee2e2; color: #dc2626; }
+        
+        .endpoint-body {
+            padding: 20px;
+        }
+        
+        .code-block {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 12px 0;
+            overflow-x: auto;
+        }
+        
+        .code-block code {
+            color: #e2e8f0;
+            font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+            font-size: 14px;
+        }
+        
+        .param-table {
+            background: #f8fafc;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .param-table th {
+            background: #e2e8f0;
+            color: #475569;
+            font-weight: 600;
+            border: none;
+        }
+        
+        .param-table td {
+            border-color: #e2e8f0;
+        }
+        
+        .required-badge {
+            background: #fecaca;
+            color: #b91c1c;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+        
+        .optional-badge {
+            background: #e0e7ff;
+            color: #3730a3;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+        
+        .response-success {
+            border-left: 4px solid #10b981;
+            background: #ecfdf5;
+            padding: 12px;
+            border-radius: 0 6px 6px 0;
+        }
+        
+        .response-error {
+            border-left: 4px solid #ef4444;
+            background: #fef2f2;
+            padding: 12px;
+            border-radius: 0 6px 6px 0;
+        }
+        
+        .header-brand {
+            color: var(--dswd-orange);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .section-title {
+            color: #1f2937;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--dswd-orange);
+        }
+        
+        .try-button {
+            background: var(--dswd-orange);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        
+        .try-button:hover {
+            background: var(--dswd-dark-orange);
+        }
+        
+        @font-face {
+            font-family: 'Sulok';
+            src: url('../assets/fonts/TD-Sulog.woff2') format('truetype');
+        }
+        
+        .empowerex {
+            font-family: 'Sulok', sans-serif;
+            background: linear-gradient(125deg, #ef6c00, #ffffff, #ef6c00);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shimmer 2s linear infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: 200% center; }
+            100% { background-position: 0% center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar Navigation -->
+            <nav class="col-md-3 col-lg-2 sidebar p-3">
+                <div class="mb-4">
+                    <div class="header-brand">DSWD FO5</div>
+                    <div class="empowerex">EMPOWEREX</div>
+                    <small class="text-muted">API Documentation</small>
+                </div>
+                
+                <div class="mb-4">
+                    <h6 class="text-muted text-uppercase small fw-bold">General</h6>
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#overview">Overview</a>
+                        <a class="nav-link" href="#authentication">Authentication</a>
+                        <a class="nav-link" href="#responses">Response Format</a>
+                    </nav>
+                </div>
+                
+                <div class="mb-4">
+                    <h6 class="text-muted text-uppercase small fw-bold">Inventory APIs</h6>
+                    <nav class="nav flex-column">
+                        <a class="nav-link" href="#inventory-view">View Inventory</a>
+                        <a class="nav-link" href="#inventory-add">Add Equipment</a>
+                        <a class="nav-link" href="#equipment-search">Search Equipment</a>
+                        <a class="nav-link" href="#equipment-details">Equipment Details</a>
+                    </nav>
+                </div>
+                
+                <div class="mb-4">
+                    <h6 class="text-muted text-uppercase small fw-bold">Assessment APIs</h6>
+                    <nav class="nav flex-column">
+                        <a class="nav-link" href="#assessment-view">View Assessments</a>
+                        <a class="nav-link" href="#assessment-add">Add Assessment</a>
+                        <a class="nav-link" href="#assessment-update">Update Assessment</a>
+                    </nav>
+                </div>
+                
+                <div class="mb-4">
+                    <h6 class="text-muted text-uppercase small fw-bold">Utilities</h6>
+                    <nav class="nav flex-column">
+                        <a class="nav-link" href="#debug-db">Debug Database</a>
+                        <a class="nav-link" href="#debug-session">Debug Session</a>
+                        <a class="nav-link" href="#setup-db">Setup Database</a>
+                    </nav>
+                </div>
+            </nav>
+            
+            <!-- Main Content -->
+            <main class="col-md-9 col-lg-10 px-4 py-4">
+                <!-- Overview Section -->
+                <section id="overview" class="mb-5">
+                    <h1 class="section-title">API Overview</h1>
+                    <div class="endpoint-card">
+                        <div class="endpoint-body">
+                            <h5><span class="material-icons align-middle me-2">api</span>DSWD FO5 ICTMS API v1</h5>
+                            <p class="text-muted mb-3">RESTful API for the DSWD Field Office 5 ICT Management System (ICTMS) - Productivity Enablement Team</p>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Base URL</h6>
+                                    <div class="code-block">
+                                        <code>http://localhost/proden/api/v1/</code>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Version</h6>
+                                    <div class="code-block">
+                                        <code>v1.0</code>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <h6 class="mt-4">Features</h6>
+                            <ul>
+                                <li><strong>Inventory Management</strong> - Complete CRUD operations for IT equipment</li>
+                                <li><strong>Assessment System</strong> - IT assessments linked to inventory items</li>
+                                <li><strong>Search & Filter</strong> - Advanced search capabilities</li>
+                                <li><strong>Data Integration</strong> - Seamless inventory-assessment integration</li>
+                                <li><strong>Session-based Authentication</strong> - Secure access control</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Authentication Section -->
+                <section id="authentication" class="mb-5">
+                    <h2 class="section-title">Authentication</h2>
+                    <div class="endpoint-card">
+                        <div class="endpoint-body">
+                            <p>All API endpoints require session-based authentication. Users must be logged in with a valid <code>access_token</code> in their session.</p>
+                            
+                            <h6>Session Requirements</h6>
+                            <div class="param-table">
+                                <table class="table table-sm mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Session Variable</th>
+                                            <th>Type</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>$_SESSION['access_token']</code></td>
+                                            <td>string</td>
+                                            <td>Valid authentication token</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>$_SESSION['user']</code></td>
+                                            <td>array</td>
+                                            <td>User information including employee details</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="response-error mt-3">
+                                <h6>Unauthorized Response (401)</h6>
+                                <div class="code-block">
+                                    <code>{
+  "success": false,
+  "message": "Unauthorized"
+}</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Response Format Section -->
+                <section id="responses" class="mb-5">
+                    <h2 class="section-title">Response Format</h2>
+                    <div class="endpoint-card">
+                        <div class="endpoint-body">
+                            <p>All API responses follow a consistent JSON format with appropriate HTTP status codes.</p>
+                            
+                            <div class="response-success">
+                                <h6>Success Response</h6>
+                                <div class="code-block">
+                                    <code>{
+  "success": true,
+  "data": { ... },
+  "message": "Operation completed successfully"
+}</code>
+                                </div>
+                            </div>
+                            
+                            <div class="response-error mt-3">
+                                <h6>Error Response</h6>
+                                <div class="code-block">
+                                    <code>{
+  "success": false,
+  "error": "Error description",
+  "message": "User-friendly error message"
+}</code>
+                                </div>
+                            </div>
+                            
+                            <h6 class="mt-4">HTTP Status Codes</h6>
+                            <div class="param-table">
+                                <table class="table table-sm mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Code</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><code>200</code></td><td>Success</td></tr>
+                                        <tr><td><code>401</code></td><td>Unauthorized</td></tr>
+                                        <tr><td><code>405</code></td><td>Method Not Allowed</td></tr>
+                                        <tr><td><code>500</code></td><td>Internal Server Error</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Inventory View API -->
+                <section id="inventory-view" class="mb-5">
+                    <h2 class="section-title">Inventory APIs</h2>
+                    <div class="endpoint-card">
+                        <div class="endpoint-header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="method-badge method-post">POST</span>
+                                    <span class="ms-2 fw-bold">inventory_view.php</span>
+                                </div>
+                                <button class="try-button" onclick="tryEndpoint('inventory-view')">Try it</button>
+                            </div>
+                            <p class="text-muted mb-0 mt-2">Retrieve inventory equipment with server-side pagination, sorting, and searching</p>
+                        </div>
+                        <div class="endpoint-body">
+                            <h6>Parameters</h6>
+                            <div class="param-table">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Parameter</th>
+                                            <th>Type</th>
+                                            <th>Required</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>draw</code></td>
+                                            <td>integer</td>
+                                            <td><span class="optional-badge">Optional</span></td>
+                                            <td>DataTables draw counter</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>start</code></td>
+                                            <td>integer</td>
+                                            <td><span class="optional-badge">Optional</span></td>
+                                            <td>Record offset for pagination</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>length</code></td>
+                                            <td>integer</td>
+                                            <td><span class="optional-badge">Optional</span></td>
+                                            <td>Number of records to return</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>search[value]</code></td>
+                                            <td>string</td>
+                                            <td><span class="optional-badge">Optional</span></td>
+                                            <td>Global search term</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>order[0][column]</code></td>
+                                            <td>integer</td>
+                                            <td><span class="optional-badge">Optional</span></td>
+                                            <td>Column index for sorting</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>order[0][dir]</code></td>
+                                            <td>string</td>
+                                            <td><span class="optional-badge">Optional</span></td>
+                                            <td>Sort direction (ASC/DESC)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <h6>Example Request</h6>
+                            <div class="code-block">
+                                <code>POST /api/v1/inventory_view.php
+Content-Type: application/x-www-form-urlencoded
+
+draw=1&start=0&length=25&search[value]=desktop</code>
+                            </div>
+                            
+                            <h6>Response</h6>
+                            <div class="code-block">
+                                <code>{
+  "draw": 1,
+  "recordsTotal": 150,
+  "recordsFiltered": 15,
+  "data": [
+    {
+      "id": 1,
+      "no": 1,
+      "date_entered": "2025-08-14",
+      "site_name": "DSWD FO5 Main Office",
+      "employee_name": "Christian A. Jaquilmo",
+      "equipment_type": "Desktop Computer",
+      "property_number": "2023-PC-001",
+      "serial_number": "DLL001234567",
+      "status": "Serviceable",
+      "brand": "Dell",
+      "model": "OptiPlex 7090"
+    }
+  ]
+}</code>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Inventory Add API -->
+                <section id="inventory-add" class="mb-5">
+                    <div class="endpoint-card">
+                        <div class="endpoint-header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="method-badge method-post">POST</span>
+                                    <span class="ms-2 fw-bold">inventory_add.php</span>
+                                </div>
+                                <button class="try-button" onclick="tryEndpoint('inventory-add')">Try it</button>
+                            </div>
+                            <p class="text-muted mb-0 mt-2">Add new equipment to the inventory system</p>
+                        </div>
+                        <div class="endpoint-body">
+                            <h6>Required Parameters</h6>
+                            <div class="param-table">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Parameter</th>
+                                            <th>Type</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><code>site_name</code></td><td>string</td><td>Location of equipment</td></tr>
+                                        <tr><td><code>employee_name</code></td><td>string</td><td>Assigned employee</td></tr>
+                                        <tr><td><code>equipment_type</code></td><td>string</td><td>Type of equipment</td></tr>
+                                        <tr><td><code>brand</code></td><td>string</td><td>Equipment brand</td></tr>
+                                        <tr><td><code>model</code></td><td>string</td><td>Equipment model</td></tr>
+                                        <tr><td><code>serial_number</code></td><td>string</td><td>Unique serial number</td></tr>
+                                        <tr><td><code>property_number</code></td><td>string</td><td>Unique property number</td></tr>
+                                        <tr><td><code>division</code></td><td>string</td><td>Department/Division</td></tr>
+                                        <tr><td><code>device_custodian</code></td><td>string</td><td>Equipment custodian</td></tr>
+                                        <tr><td><code>recorded_by</code></td><td>string</td><td>Person recording the entry</td></tr>
+                                        <tr><td><code>status</code></td><td>enum</td><td>Equipment status</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <h6>Optional Parameters</h6>
+                            <p class="text-muted">40+ additional fields including technical specifications, acquisition details, security info, etc.</p>
+                            
+                            <h6>Example Request</h6>
+                            <div class="code-block">
+                                <code>POST /api/v1/inventory_add.php
+Content-Type: multipart/form-data
+
+site_name=DSWD FO5 Main Office
+employee_name=John Doe
+equipment_type=Desktop Computer
+brand=Dell
+model=OptiPlex 7090
+serial_number=DLL123456789
+property_number=2025-PC-001
+status=Serviceable</code>
+                            </div>
+                            
+                            <h6>Response</h6>
+                            <div class="code-block">
+                                <code>{
+  "success": true,
+  "message": "Equipment added successfully",
+  "equipment_id": 25
+}</code>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Equipment Search API -->
+                <section id="equipment-search" class="mb-5">
+                    <div class="endpoint-card">
+                        <div class="endpoint-header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="method-badge method-post">POST</span>
+                                    <span class="ms-2 fw-bold">equipment_search.php</span>
+                                </div>
+                                <button class="try-button" onclick="tryEndpoint('equipment-search')">Try it</button>
+                            </div>
+                            <p class="text-muted mb-0 mt-2">Search equipment for assessment selection</p>
+                        </div>
+                        <div class="endpoint-body">
+                            <h6>Parameters</h6>
+                            <div class="param-table">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Parameter</th>
+                                            <th>Type</th>
+                                            <th>Required</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>query</code></td>
+                                            <td>string</td>
+                                            <td><span class="required-badge">Required</span></td>
+                                            <td>Search term (property number, serial, employee name, etc.)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <h6>Example Request</h6>
+                            <div class="code-block">
+                                <code>POST /api/v1/equipment_search.php
+Content-Type: application/x-www-form-urlencoded
+
+query=2023-PC-001</code>
+                            </div>
+                            
+                            <h6>Response</h6>
+                            <div class="code-block">
+                                <code>{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "equipment_type": "Desktop Computer",
+      "property_number": "2023-PC-001",
+      "serial_number": "DLL001234567",
+      "brand": "Dell",
+      "model": "OptiPlex 7090",
+      "employee_name": "Christian A. Jaquilmo",
+      "site_name": "DSWD FO5 Main Office",
+      "status": "Serviceable"
+    }
+  ],
+  "count": 1
+}</code>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Equipment Details API -->
+                <section id="equipment-details" class="mb-5">
+                    <div class="endpoint-card">
+                        <div class="endpoint-header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="method-badge method-post">POST</span>
+                                    <span class="ms-2 fw-bold">equipment_details.php</span>
+                                </div>
+                                <button class="try-button" onclick="tryEndpoint('equipment-details')">Try it</button>
+                            </div>
+                            <p class="text-muted mb-0 mt-2">Get detailed information for selected equipment</p>
+                        </div>
+                        <div class="endpoint-body">
+                            <h6>Parameters</h6>
+                            <div class="param-table">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Parameter</th>
+                                            <th>Type</th>
+                                            <th>Required</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>equipment_ids</code></td>
+                                            <td>JSON array</td>
+                                            <td><span class="required-badge">Required</span></td>
+                                            <td>Array of equipment IDs</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <h6>Example Request</h6>
+                            <div class="code-block">
+                                <code>POST /api/v1/equipment_details.php
+Content-Type: application/x-www-form-urlencoded
+
+equipment_ids=[1,2,3]</code>
+                            </div>
+                            
+                            <h6>Response</h6>
+                            <div class="code-block">
+                                <code>{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "equipment_type": "Desktop Computer",
+      "property_number": "2023-PC-001",
+      "brand": "Dell",
+      "model": "OptiPlex 7090",
+      "processor": "Intel Core i7-11700 @ 2.50GHz",
+      "ram_gb": 16,
+      "operating_system": "Windows 11 Pro 64-bit"
+    }
+  ]
+}</code>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Assessment APIs -->
+                <section id="assessment-view" class="mb-5">
+                    <h2 class="section-title">Assessment APIs</h2>
+                    <div class="endpoint-card">
+                        <div class="endpoint-header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="method-badge method-get">GET</span>
+                                    <span class="ms-2 fw-bold">itassess_view.php</span>
+                                </div>
+                                <button class="try-button" onclick="tryEndpoint('assessment-view')">Try it</button>
+                            </div>
+                            <p class="text-muted mb-0 mt-2">View assessments with integrated inventory data</p>
+                        </div>
+                        <div class="endpoint-body">
+                            <h6>Parameters</h6>
+                            <div class="param-table">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Parameter</th>
+                                            <th>Type</th>
+                                            <th>Required</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>id</code></td>
+                                            <td>integer</td>
+                                            <td><span class="optional-badge">Optional</span></td>
+                                            <td>Specific assessment ID</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>user_id</code></td>
+                                            <td>integer</td>
+                                            <td><span class="optional-badge">Optional</span></td>
+                                            <td>Filter by user</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <h6>Response</h6>
+                            <div class="code-block">
+                                <code>{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "assessment_date": "2025-08-14",
+      "client_name": "DSWD FO5 RICTMS",
+      "office_name": "Regional ICT Management Section",
+      "assessment_type": "Periodic",
+      "overall_status": "Completed",
+      "assessor_name": "Christian A. Jaquilmo",
+      "equipment_count": 3
+    }
+  ]
+}</code>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Assessment Add API -->
+                <section id="assessment-add" class="mb-5">
+                    <div class="endpoint-card">
+                        <div class="endpoint-header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="method-badge method-post">POST</span>
+                                    <span class="ms-2 fw-bold">assessment_add.php</span>
+                                </div>
+                                <button class="try-button" onclick="tryEndpoint('assessment-add')">Try it</button>
+                            </div>
+                            <p class="text-muted mb-0 mt-2">Create new assessment linked to inventory equipment</p>
+                        </div>
+                        <div class="endpoint-body">
+                            <h6>Assessment Parameters</h6>
+                            <div class="param-table">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Parameter</th>
+                                            <th>Type</th>
+                                            <th>Required</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><code>assessment_date</code></td><td>date</td><td><span class="required-badge">Required</span></td><td>Assessment date</td></tr>
+                                        <tr><td><code>assessment_type</code></td><td>enum</td><td><span class="required-badge">Required</span></td><td>Initial, Follow-up, Periodic, Emergency</td></tr>
+                                        <tr><td><code>client_name</code></td><td>string</td><td><span class="required-badge">Required</span></td><td>Client name</td></tr>
+                                        <tr><td><code>assessor_name</code></td><td>string</td><td><span class="required-badge">Required</span></td><td>Assessor name</td></tr>
+                                        <tr><td><code>office_name</code></td><td>string</td><td><span class="required-badge">Required</span></td><td>Office name</td></tr>
+                                        <tr><td><code>office_location</code></td><td>string</td><td><span class="required-badge">Required</span></td><td>Office location</td></tr>
+                                        <tr><td><code>selected_equipment</code></td><td>JSON array</td><td><span class="required-badge">Required</span></td><td>Array of equipment IDs</td></tr>
+                                        <tr><td><code>equipment_assessments</code></td><td>JSON array</td><td><span class="required-badge">Required</span></td><td>Assessment details per equipment</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <h6>Equipment Assessment Structure</h6>
+                            <div class="code-block">
+                                <code>[
+  {
+    "equipment_id": 1,
+    "findings": "Equipment functioning properly",
+    "recommendations": "Regular maintenance required",
+    "status_after": "Serviceable",
+    "priority": "Medium"
+  }
+]</code>
+                            </div>
+                            
+                            <h6>Response</h6>
+                            <div class="code-block">
+                                <code>{
+  "success": true,
+  "message": "Assessment created successfully",
+  "assessment_id": 15
+}</code>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Assessment Update API -->
+                <section id="assessment-update" class="mb-5">
+                    <div class="endpoint-card">
+                        <div class="endpoint-header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="method-badge method-post">POST</span>
+                                    <span class="ms-2 fw-bold">itassess_update.php</span>
+                                </div>
+                                <button class="try-button" onclick="tryEndpoint('assessment-update')">Try it</button>
+                            </div>
+                            <p class="text-muted mb-0 mt-2">Update existing assessment details</p>
+                        </div>
+                        <div class="endpoint-body">
+                            <h6>Parameters</h6>
+                            <div class="param-table">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Parameter</th>
+                                            <th>Type</th>
+                                            <th>Required</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><code>assessment_id</code></td><td>integer</td><td><span class="required-badge">Required</span></td><td>Assessment ID to update</td></tr>
+                                        <tr><td><code>client_name</code></td><td>string</td><td><span class="optional-badge">Optional</span></td><td>Updated client name</td></tr>
+                                        <tr><td><code>assessment_date</code></td><td>date</td><td><span class="optional-badge">Optional</span></td><td>Updated assessment date</td></tr>
+                                        <tr><td><code>equipment_data</code></td><td>JSON array</td><td><span class="optional-badge">Optional</span></td><td>Updated equipment assessments</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <h6>Response</h6>
+                            <div class="code-block">
+                                <code>{
+  "success": true,
+  "message": "Assessment updated successfully"
+}</code>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Utility APIs -->
+                <section id="debug-db" class="mb-5">
+                    <h2 class="section-title">Utility APIs</h2>
+                    <div class="endpoint-card">
+                        <div class="endpoint-header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="method-badge method-get">GET</span>
+                                    <span class="ms-2 fw-bold">debug_db.php</span>
+                                </div>
+                                <button class="try-button" onclick="tryEndpoint('debug-db')">Try it</button>
+                            </div>
+                            <p class="text-muted mb-0 mt-2">Debug database connection and table status</p>
+                        </div>
+                        <div class="endpoint-body">
+                            <h6>Response</h6>
+                            <div class="code-block">
+                                <code>{
+  "pdo_connection": "success",
+  "table_exists": true,
+  "table_columns": ["id", "site_name", "employee_name", ...],
+  "record_count": 25
+}</code>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Debug Session API -->
+                <section id="debug-session" class="mb-5">
+                    <div class="endpoint-card">
+                        <div class="endpoint-header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="method-badge method-get">GET</span>
+                                    <span class="ms-2 fw-bold">debug_session.php</span>
+                                </div>
+                                <button class="try-button" onclick="tryEndpoint('debug-session')">Try it</button>
+                            </div>
+                            <p class="text-muted mb-0 mt-2">Debug session information and authentication status</p>
+                        </div>
+                        <div class="endpoint-body">
+                            <h6>Response</h6>
+                            <div class="code-block">
+                                <code>{
+  "session_status": 2,
+  "has_access_token": true,
+  "access_token_empty": false,
+  "session_data": { ... }
+}</code>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Setup Database API -->
+                <section id="setup-db" class="mb-5">
+                    <div class="endpoint-card">
+                        <div class="endpoint-header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="method-badge method-get">GET</span>
+                                    <span class="ms-2 fw-bold">setup_db.php</span>
+                                </div>
+                                <button class="try-button" onclick="tryEndpoint('setup-db')">Try it</button>
+                            </div>
+                            <p class="text-muted mb-0 mt-2">Initialize database tables with sample data</p>
+                        </div>
+                        <div class="endpoint-body">
+                            <h6>Response</h6>
+                            <div class="code-block">
+                                <code>{
+  "success": true,
+  "message": "Database table created successfully",
+  "records_inserted": 3
+}</code>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Footer -->
+                <footer class="mt-5 pt-4 border-top">
+                    <div class="text-center text-muted">
+                        <p>&copy; 2025 DSWD FO5 ICTMS - Productivity Enablement Team</p>
+                        <p class="small">Empowered by <span class="empowerex">EMPOWEREX</span></p>
+                    </div>
+                </footer>
+            </main>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Update active nav link
+                    document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // Try endpoint functionality
+        function tryEndpoint(endpointId) {
+            const baseUrl = window.location.origin + '/proden/api/v1/';
+            
+            const endpoints = {
+                'inventory-view': baseUrl + 'inventory_view.php',
+                'inventory-add': baseUrl + 'inventory_add.php',
+                'equipment-search': baseUrl + 'equipment_search.php',
+                'equipment-details': baseUrl + 'equipment_details.php',
+                'assessment-view': baseUrl + 'itassess_view.php',
+                'assessment-add': baseUrl + 'assessment_add.php',
+                'assessment-update': baseUrl + 'itassess_update.php',
+                'debug-db': baseUrl + 'debug_db.php',
+                'debug-session': baseUrl + 'debug_session.php',
+                'setup-db': baseUrl + 'setup_db.php'
+            };
+            
+            if (endpoints[endpointId]) {
+                window.open(endpoints[endpointId], '_blank');
+            }
+        }
+        
+        // Scroll spy functionality
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

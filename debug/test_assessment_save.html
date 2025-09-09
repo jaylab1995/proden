@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Assessment Save to Inventory</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h2>Debug Assessment Save to Inventory</h2>
+    
+    <div id="debug-output"></div>
+    
+    <script>
+    function debugLog(message) {
+        $('#debug-output').append('<p>' + new Date().toLocaleTimeString() + ': ' + message + '</p>');
+        console.log(message);
+    }
+    
+    // Test 1: Check if assessment_add.php is accessible
+    debugLog('Starting debug tests...');
+    
+    $.ajax({
+        url: '../api/v1/assessment_add.php',
+        method: 'GET',
+        success: function(response) {
+            debugLog('Assessment API accessible (GET): ' + JSON.stringify(response));
+        },
+        error: function(xhr, status, error) {
+            debugLog('Assessment API GET error: ' + status + ' - ' + error);
+            debugLog('Response text: ' + xhr.responseText);
+        }
+    });
+    
+    // Test 2: Test a minimal POST request to assessment_add.php
+    setTimeout(function() {
+        debugLog('Testing minimal POST to assessment_add.php...');
+        
+        var testData = new FormData();
+        testData.append('assessment_date', '2025-09-09');
+        testData.append('assessment_type', 'Hardware Assessment');
+        testData.append('client_name', 'Test Client');
+        testData.append('assessor_name', 'Test Assessor');
+        testData.append('office_name', 'Test Office');
+        testData.append('office_location', 'Test Location');
+        testData.append('created_by', '1');
+        testData.append('selected_equipment', '[]');
+        testData.append('equipment_assessments', '[]');
+        testData.append('clients_involved', '[]');
+        
+        $.ajax({
+            url: '../api/v1/assessment_add.php',
+            method: 'POST',
+            data: testData,
+            processData: false,
+            contentType: false,
+            success: function(response) {
+                debugLog('Assessment API POST success: ' + JSON.stringify(response));
+            },
+            error: function(xhr, status, error) {
+                debugLog('Assessment API POST error: ' + status + ' - ' + error);
+                debugLog('Response text: ' + xhr.responseText);
+            }
+        });
+    }, 2000);
+    
+    // Test 3: Check inventory_add.php accessibility
+    setTimeout(function() {
+        debugLog('Testing inventory_add.php accessibility...');
+        
+        $.ajax({
+            url: '../api/v1/inventory_add.php',
+            method: 'GET',
+            success: function(response) {
+                debugLog('Inventory API accessible (GET): ' + JSON.stringify(response));
+            },
+            error: function(xhr, status, error) {
+                debugLog('Inventory API GET error: ' + status + ' - ' + error);
+                debugLog('Response text: ' + xhr.responseText);
+            }
+        });
+    }, 4000);
+    
+    // Test 4: Test database connectivity through a custom endpoint
+    setTimeout(function() {
+        debugLog('Testing database connectivity...');
+        
+        $.ajax({
+            url: '../debug/debug_db.php',
+            method: 'GET',
+            success: function(response) {
+                debugLog('Database test success: ' + response);
+            },
+            error: function(xhr, status, error) {
+                debugLog('Database test error: ' + status + ' - ' + error);
+            }
+        });
+    }, 6000);
+    </script>
+</body>
+</html>

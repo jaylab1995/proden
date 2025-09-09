@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug & Test Tools | DSWD FO5 ICTMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        .debug-card {
+            transition: transform 0.2s;
+            height: 100%;
+        }
+        .debug-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .category-header {
+            background: linear-gradient(135deg, #ef6c00, #ffa726);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        .tool-icon {
+            font-size: 2rem;
+            color: #ef6c00;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container py-4">
+        <div class="text-center mb-4">
+            <h1 class="display-6 text-primary">🔧 Debug & Test Tools</h1>
+            <p class="lead text-muted">Development and troubleshooting utilities for DSWD FO5 ICTMS</p>
+            <a href="../" class="btn btn-outline-secondary">
+                <span class="material-icons">arrow_back</span> Back to Main System
+            </a>
+        </div>
+
+        <!-- Database Debugging Tools -->
+        <div class="category-header">
+            <h2><span class="material-icons me-2">storage</span>Database Debugging Tools</h2>
+            <p class="mb-0">Check database structure, connections, and data integrity</p>
+        </div>
+        
+        <div class="row mb-5">
+            <div class="col-md-4 mb-3">
+                <div class="card debug-card">
+                    <div class="card-body text-center">
+                        <span class="material-icons tool-icon">account_tree</span>
+                        <h5 class="card-title">Database Structure</h5>
+                        <p class="card-text">Check table structure, columns, and relationships</p>
+                        <a href="debug_db_structure.php" class="btn btn-primary">
+                            <span class="material-icons">visibility</span> View Structure
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="card debug-card">
+                    <div class="card-body text-center">
+                        <span class="material-icons tool-icon">assignment</span>
+                        <h5 class="card-title">Assessment Data</h5>
+                        <p class="card-text">Check assessment data counts and sample records</p>
+                        <a href="debug_assessments.php" class="btn btn-success">
+                            <span class="material-icons">analytics</span> Check Data
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="card debug-card">
+                    <div class="card-body text-center">
+                        <span class="material-icons tool-icon">bug_report</span>
+                        <h5 class="card-title">API Testing</h5>
+                        <p class="card-text">Test API endpoints and debug responses</p>
+                        <a href="debug_api.php" class="btn btn-warning">
+                            <span class="material-icons">api</span> Test API
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- General Test Tools -->
+        <div class="category-header">
+            <h2><span class="material-icons me-2">science</span>General Test Tools</h2>
+            <p class="mb-0">Various testing utilities and compatibility checks</p>
+        </div>
+        
+        <div class="row mb-5">
+            <div class="col-md-4 mb-3">
+                <div class="card debug-card">
+                    <div class="card-body text-center">
+                        <span class="material-icons tool-icon">settings_ethernet</span>
+                        <h5 class="card-title">Database Connection</h5>
+                        <p class="card-text">Test basic database connectivity</p>
+                        <a href="test_db.php" class="btn btn-info">
+                            <span class="material-icons">link</span> Test Connection
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="card debug-card">
+                    <div class="card-body text-center">
+                        <span class="material-icons tool-icon">check_circle</span>
+                        <h5 class="card-title">Compatibility Check</h5>
+                        <p class="card-text">Check system compatibility and requirements</p>
+                        <a href="test_compatibility.php" class="btn btn-secondary">
+                            <span class="material-icons">verified</span> Check Compatibility
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="card debug-card">
+                    <div class="card-body text-center">
+                        <span class="material-icons tool-icon">psychology</span>
+                        <h5 class="card-title">Value Testing</h5>
+                        <p class="card-text">Test various data values and formats</p>
+                        <a href="test_values.php" class="btn btn-dark">
+                            <span class="material-icons">data_object</span> Test Values
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- API & Integration Tests -->
+        <div class="category-header">
+            <h2><span class="material-icons me-2">integration_instructions</span>API & Integration Tests</h2>
+            <p class="mb-0">Test API endpoints and system integrations</p>
+        </div>
+        
+        <div class="row mb-5">
+            <div class="col-md-4 mb-3">
+                <div class="card debug-card">
+                    <div class="card-body text-center">
+                        <span class="material-icons tool-icon">api</span>
+                        <h5 class="card-title">API Test Interface</h5>
+                        <p class="card-text">Interactive API testing with forms</p>
+                        <a href="test_api.html" class="btn btn-primary">
+                            <span class="material-icons">code</span> Open Interface
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="card debug-card">
+                    <div class="card-body text-center">
+                        <span class="material-icons tool-icon">history</span>
+                        <h5 class="card-title">History API Test</h5>
+                        <p class="card-text">Test assessment history functionality</p>
+                        <a href="test_history_api.php" class="btn btn-info">
+                            <span class="material-icons">timeline</span> Test History
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="card debug-card">
+                    <div class="card-body text-center">
+                        <span class="material-icons tool-icon">search</span>
+                        <h5 class="card-title">History Query Test</h5>
+                        <p class="card-text">Test history data queries</p>
+                        <a href="test_history_query.php" class="btn btn-warning">
+                            <span class="material-icons">manage_search</span> Test Queries
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Troubleshooting Guide -->
+        <div class="category-header">
+            <h2><span class="material-icons me-2">help_center</span>Troubleshooting Guides</h2>
+            <p class="mb-0">Step-by-step guides for common issues</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="card debug-card">
+                    <div class="card-body text-center">
+                        <span class="material-icons tool-icon">healing</span>
+                        <h5 class="card-title">Assessment Troubleshooting</h5>
+                        <p class="card-text">Solve common assessment-related issues</p>
+                        <a href="troubleshoot_assessments.html" class="btn btn-success">
+                            <span class="material-icons">build</span> Troubleshoot
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <div class="card debug-card">
+                    <div class="card-body text-center">
+                        <span class="material-icons tool-icon">data_usage</span>
+                        <h5 class="card-title">Advanced Value Testing</h5>
+                        <p class="card-text">Extended value and data format testing</p>
+                        <a href="test_values2.php" class="btn btn-dark">
+                            <span class="material-icons">rule</span> Advanced Tests
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="mt-5 p-4 bg-white rounded shadow-sm">
+            <h4 class="text-center mb-3">Quick Actions</h4>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="../api/v1/setup_assessment_db.php" class="btn btn-outline-primary">
+                    <span class="material-icons">build_circle</span> Setup Database
+                </a>
+                <a href="../inventory/add_equipment.php" class="btn btn-outline-success">
+                    <span class="material-icons">add_box</span> Add Equipment
+                </a>
+                <a href="../itassess/add_assessment.php" class="btn btn-outline-warning">
+                    <span class="material-icons">assignment_add</span> Create Assessment
+                </a>
+                <a href="../itassess/myassessment.php" class="btn btn-outline-info">
+                    <span class="material-icons">assignment</span> View Assessments
+                </a>
+            </div>
+        </div>
+
+        <div class="text-center mt-4 text-muted">
+            <small>Debug tools for DSWD FO5 ICTMS Development • Use with caution in production</small>
+        </div>
+    </div>
+</body>
+</html>
