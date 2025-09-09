@@ -1,13 +1,55 @@
 <?php
 // itassess/myassessment.php
 // This file is part of the DSWD FO5 ICTMS project.
+
+// Session configuration (MUST be before session_start())
+ini_set('session.cookie_httponly', 1);
+ini_set('session.use_only_cookies', 1);
+ini_set('session.cookie_secure', 0);
+
 session_start();
 require_once __DIR__ . '/../config.php';
+
 if (!isset($_SESSION['access_token']) || empty($_SESSION['access_token'])) {
     header('Location: ../login.php');
     exit;
 }
+
+// Get user data from session
 $userId = isset($_SESSION['user']['employee']['id']) ? $_SESSION['user']['employee']['id'] : 0;
+
+// Handle full name (could be string or array)
+$fullName = '';
+if (isset($_SESSION['user']['employee']['full_name'])) {
+    $fullName = is_array($_SESSION['user']['employee']['full_name']) 
+        ? implode(' ', $_SESSION['user']['employee']['full_name']) 
+        : $_SESSION['user']['employee']['full_name'];
+} elseif (isset($_SESSION['user']['name'])) {
+    $fullName = is_array($_SESSION['user']['name']) 
+        ? implode(' ', $_SESSION['user']['name']) 
+        : $_SESSION['user']['name'];
+} elseif (isset($_SESSION['full_name'])) {
+    $fullName = is_array($_SESSION['full_name']) 
+        ? implode(' ', $_SESSION['full_name']) 
+        : $_SESSION['full_name'];
+}
+
+// Handle position (could be string or array)
+$position = '';
+if (isset($_SESSION['user']['employee']['position'])) {
+    $position = is_array($_SESSION['user']['employee']['position']) 
+        ? implode(', ', $_SESSION['user']['employee']['position']) 
+        : $_SESSION['user']['employee']['position'];
+} elseif (isset($_SESSION['user']['position'])) {
+    $position = is_array($_SESSION['user']['position']) 
+        ? implode(', ', $_SESSION['user']['position']) 
+        : $_SESSION['user']['position'];
+}
+
+// Default fallbacks
+if (empty($fullName)) {
+    $fullName = 'Assessment User';
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
