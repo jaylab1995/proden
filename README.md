@@ -46,28 +46,54 @@ PRODEN (Productivity Enablement) is a comprehensive IT assessment and inventory 
 
 ```
 proden/
-├── api/v1/                     # API endpoints
-│   ├── assessment_add.php      # Assessment creation
-│   ├── assessment_history.php  # Equipment history
-│   ├── inventory_add.php       # Equipment registration
-│   └── ...
-├── assets/                     # Static resources
-│   ├── logo/                   # Organization logos
-│   └── fonts/                  # Custom fonts
-├── db/                         # Database schemas
-│   ├── inventory_equipment.sql # Equipment table structure
-│   └── assessment_*.sql        # Assessment schemas
-├── debug/                      # Development tools
-│   ├── test_*.php             # API testing scripts
-│   └── analyze_*.php          # Code analysis tools
-├── home/                      # Dashboard
-├── inventory/                 # Inventory management
-├── itassess/                  # Assessment module
-│   ├── add_assessment.php     # Assessment creation
-│   ├── myassessment.php       # Assessment listing
-│   └── print_assessment.php   # Report generation
-├── travel/                    # Travel management
-├── config.php                 # Database configuration
+├── 📱 Core Application
+│   ├── home/                  # Dashboard and main interface
+│   ├── itassess/              # IT Assessment module
+│   │   ├── add_assessment.php     # Assessment creation
+│   │   ├── myassessment.php       # Assessment listing
+│   │   └── print_assessment.php   # Report generation
+│   ├── inventory/             # Equipment inventory management
+│   ├── travel/                # Travel management module
+│   ├── login.php              # Authentication
+│   └── logout.php             # Session management
+│
+├── 🔧 API & Backend
+│   ├── api/v1/                # REST API endpoints
+│   │   ├── assessment_add.php     # Assessment creation API
+│   │   ├── assessment_history.php # Equipment history API
+│   │   ├── inventory_add.php      # Equipment registration API
+│   │   └── ...
+│   ├── db/                    # Database schemas and migrations
+│   │   ├── inventory_equipment.sql    # Equipment table structure
+│   │   └── assessment_*.sql           # Assessment schemas
+│   └── config files          # Configuration templates
+│       ├── config.dev.php        # Development settings
+│       ├── config.prod.php       # Production settings
+│       └── config.php.example    # Configuration template
+│
+├── 🎨 Assets & Resources
+│   ├── assets/                # Static resources
+│   │   ├── logo/                  # Organization logos
+│   │   └── fonts/                 # Custom fonts
+│   ├── uploads/               # User uploaded files
+│   └── logs/                  # Application logs
+│
+├── 🛠️ Development Tools
+│   ├── debug/                 # Debug scripts and development tools
+│   │   ├── test_*.php             # API testing scripts
+│   │   └── analyze_*.php          # Code analysis tools
+│   ├── tests/                 # Test files and test data
+│   └── scripts/               # Deployment and utility scripts
+│       ├── deploy.ps1             # Deployment automation
+│       └── switch-env.ps1         # Environment switcher
+│
+└── 📚 Documentation
+    └── docs/                  # Project documentation
+        ├── DEPLOYMENT_GUIDE.md       # Deployment instructions
+        ├── ENVIRONMENT_SETUP.md      # Environment configuration
+        ├── BRANCH_STRATEGY.md        # Git workflow guide
+        └── DATABASE_COMPATIBILITY_RESOLUTION.md
+```
 ├── login.php                  # Authentication
 └── logout.php                 # Session termination
 ```
