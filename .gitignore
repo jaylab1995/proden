@@ -1,5 +1,9 @@
 # Ignore sensitive configuration files
 config.php
+.env
+.env.local
+.env.production
+.env.development
 
 # Ignore log files
 logs/
